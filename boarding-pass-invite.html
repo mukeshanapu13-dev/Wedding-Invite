@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mukesh &amp; Rajitha | Boarding Pass to Forever</title>
+  <style>
+    :root {
+      --emerald: #133B2E;
+      --emerald-dark: #0B251D;
+      --ivory: #FAF6EE;
+      --ivory-dark: #EFE7D6;
+      --gold: #C59B47;
+      --gold-light: #E4C57D;
+      --charcoal: #222624;
+      --muted: #646D68;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at center, #1F4D3D 0%, #0D2920 100%);
+      color: var(--charcoal);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .ticket-stage {
+      width: 100%;
+      max-width: 400px;
+      perspective: 1000px;
+    }
+
+    /* Main Boarding Pass Body */
+    .ticket-main {
+      background-color: var(--ivory);
+      border-radius: 20px 20px 10px 10px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(197, 155, 71, 0.4);
+      position: relative;
+    }
+
+    /* Header Banner */
+    .ticket-header {
+      background: linear-gradient(135deg, var(--emerald) 0%, var(--emerald-dark) 100%);
+      color: var(--gold-light);
+      padding: 20px 22px 18px;
+      text-align: center;
+      border-bottom: 2px solid var(--gold);
+      position: relative;
+    }
+
+    .flight-badge {
+      display: inline-block;
+      font-size: 0.62rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      border: 1px solid rgba(228, 197, 125, 0.45);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      color: var(--ivory);
+    }
+
+    .ticket-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold-light);
+    }
+
+    .route-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding: 0 8px;
+    }
+
+    .airport-code {
+      text-align: center;
+    }
+
+    .airport-code .code {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #fff;
+    }
+
+    .airport-code .city {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-top: 2px;
+    }
+
+    .plane-divider {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 10px;
+      color: var(--gold-light);
+    }
+
+    .plane-line {
+      height: 1px;
+      flex: 1;
+      border-top: 1px dashed rgba(228, 197, 125, 0.6);
+    }
+
+    /* Passenger & Event Body */
+    .ticket-body {
+      padding: 22px 22px 18px;
+      position: relative;
+    }
+
+    .passenger-box {
+      text-align: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(197, 155, 71, 0.25);
+    }
+
+    .field-label {
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .couple-names {
+      font-family: "Brush Script MT", "Snell Roundhand", Georgia, serif;
+      font-style: italic;
+      font-size: 2.75rem;
+      color: var(--emerald);
+      line-height: 1.05;
+      margin: 2px 0;
+    }
+
+    .couple-names span {
+      color: var(--gold);
+      font-size: 1.9rem;
+    }
+
+    .families-note {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* Boarding Gate Details Grid */
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .detail-card {
+      background-color: var(--ivory-dark);
+      padding: 11px 12px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+    }
+
+    .detail-card.full {
+      grid-column: span 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .detail-val {
+      font-family: Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--charcoal);
+      margin-top: 2px;
+    }
+
+    .detail-sub {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Countdown Pill */
+    .countdown-strip {
+      margin-top: 14px;
+      background: rgba(19, 59, 46, 0.06);
+      border-radius: 8px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+    }
+
+    .cd-unit span {
+      display: block;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--emerald);
+    }
+
+    .cd-unit small {
+      font-size: 0.58rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+    }
+
+    /* Unlocked Boarding Pass Actions */
+    .unlocked-panel {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height 0.7s ease, opacity 0.6s ease 0.2s, margin-top 0.5s ease;
+    }
+
+    .ticket-stage.boarded .unlocked-panel {
+      max-height: 220px;
+      opacity: 1;
+      margin-top: 16px;
+    }
+
+    .checked-in-banner {
+      background: linear-gradient(90deg, var(--emerald), #1D5744);
+      color: var(--gold-light);
+      text-align: center;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .action-btn {
+      display: block;
+      text-align: center;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .action-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-rsvp {
+      background-color: var(--emerald);
+      color: #fff;
+    }
+
+    .btn-map {
+      background-color: var(--gold);
+      color: #fff;
+    }
+
+    /* Perforated Tear Line */
+    .perforation {
+      position: relative;
+      height: 24px;
+      background-color: var(--ivory);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .perforation::before,
+    .perforation::after {
+      content: "";
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background-color: #123328;
+      border-radius: 50%;
+      top: 0;
+    }
+
+    .perforation::before { left: -12px; }
+    .perforation::after { right: -12px; }
+
+    .perf-line {
+      width: calc(100% - 36px);
+      border-top: 2px dashed rgba(19, 59, 46, 0.25);
+    }
+
+    /* Interactive Tear-Off Stub */
+    .ticket-stub {
+      background-color: var(--ivory);
+      border-radius: 10px 10px 20px 20px;
+      padding: 16px 22px 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(197, 155, 71, 0.4);
+      border-top: none;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      position: relative;
+      transform-origin: top left;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .ticket-stub:active {
+      cursor: grabbing;
+    }
+
+    .ticket-stage.boarded .ticket-stub {
+      transform: translateX(115%) rotate(14deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .stub-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stub-left {
+      text-align: left;
+    }
+
+    .admit-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--emerald);
+      text-transform: uppercase;
+    }
+
+    .stub-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    /* Slider Prompt inside Stub */
+    .tear-prompt {
+      margin-top: 12px;
+      background: linear-gradient(90deg, rgba(19, 59, 46, 0.08), rgba(197, 155, 71, 0.18));
+      border-radius: 30px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px dashed var(--gold);
+    }
+
+    .tear-knob {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--emerald);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      animation: nudgeRight 1.6s infinite ease-in-out;
+    }
+
+    @keyframes nudgeRight {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(8px); }
+    }
+
+    .tear-text {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--emerald);
+      flex: 1;
+      text-align: center;
+    }
+
+    /* Decorative Barcode SVG */
+    .barcode-svg {
+      width: 64px;
+      height: 44px;
+      opacity: 0.85;
+    }
+
+    /* Celebration Confetti Canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="ticket-stage" id="ticketStage">
+    <!-- Top Main Ticket -->
+    <div class="ticket-main">
+      <div class="ticket-header">
+        <div class="flight-badge">Flight MR-2027 &bull; First Class Love</div>
+        <div class="ticket-title">Boarding Pass to Forever</div>
+
+        <div class="route-row">
+          <div class="airport-code">
+            <div class="code">LOVE</div>
+            <div class="city">Two Hearts</div>
+          </div>
+          <div class="plane-divider">
+            <div class="plane-line"></div>
+            <span>&#9992;</span>
+            <div class="plane-line"></div>
+          </div>
+          <div class="airport-code">
+            <div class="code">PLK</div>
+            <div class="city">Palakonda</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ticket-body">
+        <div class="passenger-box">
+          <div class="field-label">Passengers of Honor</div>
+          <div class="couple-names">Mukesh <span>&amp;</span> Rajitha</div>
+          <div class="families-note">Together with their families</div>
+        </div>
+
+        <div class="details-grid">
+          <div class="detail-card">
+            <div class="field-label">Reception</div>
+            <div class="detail-val">Feb 24, 2027</div>
+            <div class="detail-sub">7:00 PM Onwards</div>
+          </div>
+
+          <div class="detail-card">
+            <div class="field-label">Muhurtham</div>
+            <div class="detail-val">Feb 25, 2027</div>
+            <div class="detail-sub">3:30 AM</div>
+          </div>
+
+          <div class="detail-card full">
+            <div>
+              <div class="field-label">Terminal / Venue</div>
+              <div class="detail-val">Gayatri Function Hall</div>
+              <div class="detail-sub">Palakonda</div>
+            </div>
+            <div style="font-size: 1.4rem; color: var(--gold);">&#128205;</div>
+          </div>
+        </div>
+
+        <!-- Live Countdown -->
+        <div class="countdown-strip">
+          <div class="cd-unit"><span id="cdDays">00</span><small>Days</small></div>
+          <div class="cd-unit"><span id="cdHours">00</span><small>Hrs</small></div>
+          <div class="cd-unit"><span id="cdMins">00</span><small>Mins</small></div>
+          <div class="cd-unit"><span id="cdSecs">00</span><small>Secs</small></div>
+        </div>
+
+        <!-- Revealed after tearing stub -->
+        <div class="unlocked-panel">
+          <div class="checked-in-banner">&#10003; Boarding Pass Validated &bull; You're Invited!</div>
+          <div class="action-row">
+            <a class="action-btn btn-rsvp" href="https://wa.me/?text=Warm%20congratulations%20Mukesh%20%26%20Rajitha!%20Our%20boarding%20pass%20is%20checked%20in%20for%20Feb%2024%E2%80%9325%2C%202027!" target="_blank" rel="noopener noreferrer">
+              Confirm RSVP
+            </a>
+            <a class="action-btn btn-map" href="https://maps.google.com/?q=Gayatri+Function+Hall+Palakonda" target="_blank" rel="noopener noreferrer">
+              Open Map &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perforated Edge -->
+      <div class="perforation">
+        <div class="perf-line"></div>
+      </div>
+    </div>
+
+    <!-- Interactive Tear-Off Stub -->
+    <div class="ticket-stub" id="ticketStub" role="button" tabindex="0" aria-label="Slide or tap to tear ticket stub and check in">
+      <div class="stub-content">
+        <div class="stub-left">
+          <div class="admit-tag">Admit One &bull; VIP Guest</div>
+          <div class="stub-sub">Seat: Forever &amp; Always &bull; Gate 25</div>
+        </div>
+        <svg class="barcode-svg" viewBox="0 0 80 50" fill="#133B2E">
+          <rect x="2" y="4" width="3" height="42" />
+          <rect x="8" y="4" width="1.5" height="42" />
+          <rect x="12" y="4" width="4" height="42" />
+          <rect x="19" y="4" width="2" height="42" />
+          <rect x="24" y="4" width="3.5" height="42" />
+          <rect x="31" y="4" width="1.5" height="42" />
+          <rect x="36" y="4" width="4" height="42" />
+          <rect x="43" y="4" width="2" height="42" />
+          <rect x="48" y="4" width="3" height="42" />
+          <rect x="54" y="4" width="1.5" height="42" />
+          <rect x="59" y="4" width="4" height="42" />
+          <rect x="66" y="4" width="2" height="42" />
+          <rect x="71" y="4" width="3.5" height="42" />
+          <rect x="77" y="4" width="1.5" height="42" />
+        </svg>
+      </div>
+
+      <div class="tear-prompt">
+        <div class="tear-knob">&#9986;</div>
+        <div class="tear-text">Slide or Tap Stub to Tear &amp; Check In</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ticketStage = document.getElementById('ticketStage');
+    const ticketStub = document.getElementById('ticketStub');
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+    let isBoarded = false;
+
+    function completeCheckIn() {
+      if (isBoarded) return;
+      isBoarded = true;
+      ticketStage.classList.add('boarded');
+      launchConfetti();
+    }
+
+    ticketStub.addEventListener('click', () => {
+      if (Math.abs(currentX) < 10) {
+        completeCheckIn();
+      }
+    });
+
+    ticketStub.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        completeCheckIn();
+      }
+    });
+
+    function startDrag(clientX) {
+      if (isBoarded) return;
+      isDragging = true;
+      startX = clientX;
+      ticketStub.style.transition = 'none';
+    }
+
+    function onDrag(clientX) {
+      if (!isDragging || isBoarded) return;
+      currentX = clientX - startX;
+      const rotateDeg = currentX * 0.06;
+      ticketStub.style.transform = `translateX(${currentX}px) rotate(${rotateDeg}deg)`;
+
+      if (Math.abs(currentX) > 75) {
+        isDragging = false;
+        ticketStub.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease';
+        completeCheckIn();
+      }
+    }
+
+    function endDrag() {
+      if (!isDragging || isBoarded) return;
+      isDragging = false;
+      ticketStub.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+      ticketStub.style.transform = 'translateX(0px) rotate(0deg)';
+      currentX = 0;
+    }
+
+    ticketStub.addEventListener('mousedown', (e) => startDrag(e.clientX));
+    window.addEventListener('mousemove', (e) => onDrag(e.clientX));
+    window.addEventListener('mouseup', endDrag);
+
+    ticketStub.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) startDrag(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 0) onDrag(e.touches[0].clientX);
+    }, { passive: true });
+
+    window.addEventListener('touchend', endDrag);
+
+    /* Countdown to Feb 25, 2027 03:30 AM IST */
+    const weddingDate = new Date('2027-02-25T03:30:00+05:30').getTime();
+    function updateCountdown() {
+      const diff = weddingDate - new Date().getTime();
+      if (diff <= 0) return;
+      document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* Gold & Emerald Celebration Confetti */
+    function launchConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#C59B47', '#E4C57D', '#FAF6EE', '#2A7B61'];
+      const particles = Array.from({ length: 75 }, () => ({
+        x: canvas.width / 2 + (Math.random() - 0.5) * 140,
+        y: canvas.height * 0.65,
+        vx: (Math.random() - 0.5) * 10,
+        vy: -Math.random() * 11 - 4,
+        size: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach((p) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.32;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 130) requestAnimationFrame(animate);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      animate();
+    }
+  </script>
+</body>
+</html>

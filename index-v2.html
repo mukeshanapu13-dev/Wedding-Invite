@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mukesh &amp; Rajitha | Wedding Invitation</title>
+  <style>
+    :root {
+      --ivory-bg: #FAF7F2;
+      --ivory-card: #FFFDF9;
+      --champagne: #D8C3A5;
+      --champagne-dark: #B69B74;
+      --gold-foil: #A68246;
+      --charcoal: #2E2B26;
+      --muted-text: #6B6359;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: #EFECE6;
+      color: var(--charcoal);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Card Container */
+    .invite-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      max-height: 850px;
+      background-color: var(--ivory-card);
+      box-shadow: 0 20px 50px rgba(46, 43, 38, 0.15);
+      overflow-y: auto;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Subtle Paper Texture & Gold Frame */
+    .gold-frame {
+      position: fixed;
+      inset: 14px;
+      max-width: 392px;
+      margin: 0 auto;
+      border: 1px solid rgba(166, 130, 70, 0.45);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .gold-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 0.5px solid rgba(166, 130, 70, 0.25);
+    }
+
+    /* Botanical Corner Accents (SVG) */
+    .botanical {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      opacity: 0.35;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .botanical.top-left { top: 12px; left: 12px; }
+    .botanical.bottom-right { bottom: 12px; right: 12px; transform: rotate(180deg); }
+
+    /* Music Toggle Control */
+    .music-toggle {
+      position: absolute;
+      top: 26px;
+      right: 26px;
+      z-index: 8;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(166, 130, 70, 0.5);
+      background-color: var(--ivory-card);
+      color: var(--gold-foil);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease 0.5s, background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .invite-wrapper.opened .music-toggle {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .music-toggle:hover {
+      background-color: var(--gold-foil);
+      color: #fff;
+    }
+
+    .music-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 14px;
+    }
+
+    .music-bars span {
+      width: 2.5px;
+      height: 5px;
+      background-color: currentColor;
+      border-radius: 1px;
+      transition: height 0.2s ease;
+    }
+
+    .music-toggle.playing .music-bars span:nth-child(1) { animation: soundBar 0.8s infinite ease-in-out; }
+    .music-toggle.playing .music-bars span:nth-child(2) { animation: soundBar 0.6s infinite ease-in-out 0.2s; }
+    .music-toggle.playing .music-bars span:nth-child(3) { animation: soundBar 0.9s infinite ease-in-out 0.4s; }
+    .music-toggle.playing .music-bars span:nth-child(4) { animation: soundBar 0.7s infinite ease-in-out 0.1s; }
+
+    @keyframes soundBar {
+      0%, 100% { height: 4px; }
+      50% { height: 14px; }
+    }
+
+    /* Inner Invitation Content */
+    .invite-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      padding: 32px 26px;
+      width: 100%;
+      opacity: 0;
+      transform: scale(0.95) translateY(10px);
+      transition: opacity 1s ease 0.4s, transform 1s ease 0.4s;
+    }
+
+    .invite-wrapper.opened .invite-content {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .top-header {
+      font-size: 0.66rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--muted-text);
+      margin-bottom: 12px;
+    }
+
+    .couple-names {
+      font-family: "Brush Script MT", "Snell Roundhand", "Apple Chancery", Georgia, serif;
+      font-style: italic;
+      font-size: 3rem;
+      line-height: 1.02;
+      color: var(--gold-foil);
+      font-weight: 400;
+      margin: 4px 0;
+    }
+
+    .couple-names span {
+      display: block;
+      font-size: 1.6rem;
+      color: var(--champagne-dark);
+      margin: -2px 0;
+    }
+
+    .subtitle {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted-text);
+      margin-bottom: 14px;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-foil), transparent);
+      margin: 12px auto;
+    }
+
+    /* Live Countdown Timer */
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 14px auto;
+    }
+
+    .countdown-item {
+      background-color: rgba(216, 195, 165, 0.14);
+      border: 1px solid rgba(166, 130, 70, 0.25);
+      border-radius: 6px;
+      padding: 8px 6px;
+      min-width: 62px;
+    }
+
+    .countdown-num {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--gold-foil);
+      line-height: 1.1;
+    }
+
+    .countdown-label {
+      font-size: 0.6rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--muted-text);
+      margin-top: 3px;
+    }
+
+    .event-block {
+      margin: 12px 0;
+    }
+
+    .event-title {
+      font-size: 0.7rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold-foil);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .event-detail {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--charcoal);
+    }
+
+    .event-time {
+      font-size: 0.82rem;
+      color: var(--muted-text);
+      margin-top: 2px;
+    }
+
+    .venue-block {
+      margin-top: 14px;
+      padding: 12px 14px;
+      background-color: rgba(216, 195, 165, 0.16);
+      border: 1px solid rgba(166, 130, 70, 0.2);
+      border-radius: 6px;
+    }
+
+    /* Action Buttons Row */
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      align-items: center;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      display: inline-block;
+      width: 100%;
+      max-width: 260px;
+      padding: 11px 20px;
+      border: 1px solid var(--gold-foil);
+      text-decoration: none;
+      font-size: 0.72rem;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background-color: var(--gold-foil);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background-color: #8E6E38;
+      border-color: #8E6E38;
+    }
+
+    .btn-secondary {
+      background-color: var(--ivory-card);
+      color: var(--gold-foil);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--gold-foil);
+      color: #fff;
+    }
+
+    /* ================= RIBBON OVERLAY ================= */
+    .ribbon-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--ivory-bg);
+      transition: background-color 0.8s ease 0.3s;
+    }
+
+    .invite-wrapper.opened .ribbon-overlay {
+      background-color: transparent;
+      pointer-events: none;
+    }
+
+    /* Envelope Flap Lines */
+    .envelope-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 50%;
+      background: linear-gradient(180deg, #F4EFE6 0%, #FAF7F2 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 92%);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease 0.2s;
+      transform-origin: top;
+      z-index: 11;
+    }
+
+    .invite-wrapper.opened .envelope-flap-top {
+      transform: rotateX(180deg);
+      opacity: 0;
+    }
+
+    /* Horizontal Silk Ribbon Bands */
+    .ribbon-band-left,
+    .ribbon-band-right {
+      position: absolute;
+      top: 50%;
+      width: 52%;
+      height: 44px;
+      margin-top: -22px;
+      background: linear-gradient(180deg, #E5D4B7 0%, #CFAF82 50%, #B89668 100%);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+      z-index: 12;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease 0.4s;
+    }
+
+    .ribbon-band-left {
+      left: 0;
+      transform-origin: left center;
+    }
+
+    .ribbon-band-right {
+      right: 0;
+      transform-origin: right center;
+    }
+
+    .invite-wrapper.opened .ribbon-band-left {
+      transform: translateX(-105%);
+      opacity: 0;
+    }
+
+    .invite-wrapper.opened .ribbon-band-right {
+      transform: translateX(105%);
+      opacity: 0;
+    }
+
+    /* Draggable / Clickable Silk Bow */
+    .ribbon-bow-container {
+      position: relative;
+      z-index: 15;
+      cursor: grab;
+      user-select: none;
+      touch-action: pan-y;
+      transition: transform 0.2s ease, opacity 0.5s ease;
+    }
+
+    .ribbon-bow-container:active {
+      cursor: grabbing;
+    }
+
+    .invite-wrapper.opened .ribbon-bow-container {
+      transform: scale(0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Bow SVG Styling */
+    .bow-svg {
+      width: 180px;
+      height: 130px;
+      filter: drop-shadow(0 8px 14px rgba(82, 65, 40, 0.22));
+    }
+
+    /* Slide / Tap Instruction Prompt */
+    .gesture-hint {
+      position: absolute;
+      bottom: 22%;
+      z-index: 15;
+      text-align: center;
+      transition: opacity 0.4s ease;
+    }
+
+    .invite-wrapper.opened .gesture-hint {
+      opacity: 0;
+    }
+
+    .slider-track {
+      width: 150px;
+      height: 2px;
+      background: rgba(166, 130, 70, 0.3);
+      margin: 0 auto 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slider-dot {
+      width: 28px;
+      height: 2px;
+      background: var(--gold-foil);
+      position: absolute;
+      left: 0;
+      animation: slideHint 1.8s infinite ease-in-out;
+    }
+
+    @keyframes slideHint {
+      0% { left: 0; opacity: 0.3; }
+      50% { left: 122px; opacity: 1; }
+      100% { left: 0; opacity: 0.3; }
+    }
+
+    .hint-text {
+      font-family: Georgia, "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--muted-text);
+      letter-spacing: 0.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="invite-wrapper" id="inviteCard">
+    <!-- Decorative Frame -->
+    <div class="gold-frame"></div>
+
+    <!-- Botanical Line Art Corners -->
+    <svg class="botanical top-left" viewBox="0 0 100 100" fill="none" stroke="#A68246" stroke-width="1">
+      <path d="M5,95 Q30,40 95,5" />
+      <path d="M25,65 Q10,55 15,40 Q30,45 25,65 Z" />
+      <path d="M45,45 Q30,30 38,18 Q52,25 45,45 Z" />
+      <path d="M68,25 Q55,10 65,4 Q76,12 68,25 Z" />
+      <path d="M35,55 Q50,65 62,55 Q52,42 35,55 Z" />
+      <path d="M55,35 Q72,42 82,30 Q70,20 55,35 Z" />
+    </svg>
+
+    <svg class="botanical bottom-right" viewBox="0 0 100 100" fill="none" stroke="#A68246" stroke-width="1">
+      <path d="M5,95 Q30,40 95,5" />
+      <path d="M25,65 Q10,55 15,40 Q30,45 25,65 Z" />
+      <path d="M45,45 Q30,30 38,18 Q52,25 45,45 Z" />
+      <path d="M68,25 Q55,10 65,4 Q76,12 68,25 Z" />
+      <path d="M35,55 Q50,65 62,55 Q52,42 35,55 Z" />
+      <path d="M55,35 Q72,42 82,30 Q70,20 55,35 Z" />
+    </svg>
+
+    <!-- Music Toggle Button -->
+    <button class="music-toggle" id="musicToggle" aria-label="Toggle wedding music" title="Play or pause music">
+      <div class="music-bars">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </button>
+
+    <!-- ================= INSIDE INVITATION DETAILS ================= -->
+    <div class="invite-content">
+      <div class="top-header">Together with their families</div>
+
+      <h1 class="couple-names">
+        Mukesh
+        <span>&amp;</span>
+        Rajitha
+      </h1>
+
+      <p class="subtitle">invite you to celebrate their wedding</p>
+
+      <!-- Live Countdown Timer -->
+      <div class="countdown-grid" id="countdownGrid" aria-label="Wedding Countdown">
+        <div class="countdown-item">
+          <div class="countdown-num" id="cdDays">00</div>
+          <div class="countdown-label">Days</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="cdHours">00</div>
+          <div class="countdown-label">Hours</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="cdMins">00</div>
+          <div class="countdown-label">Mins</div>
+        </div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="cdSecs">00</div>
+          <div class="countdown-label">Secs</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="event-block">
+        <div class="event-title">Reception</div>
+        <div class="event-detail">Wednesday, February 24, 2027</div>
+        <div class="event-time">7:00 PM onwards</div>
+      </div>
+
+      <div class="event-block">
+        <div class="event-title">Muhurtham / Wedding</div>
+        <div class="event-detail">Thursday, February 25, 2027</div>
+        <div class="event-time">3:30 AM</div>
+      </div>
+
+      <div class="venue-block">
+        <div class="event-title">Venue</div>
+        <div class="event-detail">Gayatri Function Hall</div>
+        <div class="event-time">Palakonda</div>
+      </div>
+
+      <div class="action-buttons">
+        <a class="btn-primary" href="https://wa.me/?text=Warm%20congratulations%20Mukesh%20%26%20Rajitha!%20We%20are%20delighted%20to%20RSVP%20and%20join%20your%20wedding%20celebrations%20on%20Feb%2024%E2%80%9325%2C%202027." target="_blank" rel="noopener noreferrer">
+          RSVP via WhatsApp &rarr;
+        </a>
+        <a class="btn-secondary" href="https://maps.google.com/?q=Gayatri+Function+Hall+Palakonda" target="_blank" rel="noopener noreferrer">
+          View Venue on Map &rarr;
+        </a>
+      </div>
+    </div>
+
+    <!-- ================= RIBBON COVER OVERLAY ================= -->
+    <div class="ribbon-overlay" id="ribbonOverlay">
+      <div class="envelope-flap-top"></div>
+      <div class="ribbon-band-left"></div>
+      <div class="ribbon-band-right"></div>
+
+      <div class="ribbon-bow-container" id="ribbonBow" role="button" tabindex="0" aria-label="Slide or tap ribbon to untie">
+        <svg class="bow-svg" viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="silkLoopLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#EADAC0" />
+              <stop offset="55%" stop-color="#CFAF82" />
+              <stop offset="100%" stop-color="#A88454" />
+            </linearGradient>
+            <linearGradient id="silkLoopRight" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#EADAC0" />
+              <stop offset="55%" stop-color="#CFAF82" />
+              <stop offset="100%" stop-color="#A88454" />
+            </linearGradient>
+            <linearGradient id="silkTail" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#B89668" />
+              <stop offset="40%" stop-color="#DFC9A6" />
+              <stop offset="100%" stop-color="#C5A375" />
+            </linearGradient>
+            <radialGradient id="silkKnot" cx="40%" cy="35%" r="65%">
+              <stop offset="0%" stop-color="#F2E4CE" />
+              <stop offset="60%" stop-color="#CCA979" />
+              <stop offset="100%" stop-color="#9B7748" />
+            </radialGradient>
+          </defs>
+
+          <!-- Left Ribbon Tail -->
+          <path d="M92,68 L52,126 L70,122 L78,134 L100,74 Z" fill="url(#silkTail)" />
+          <!-- Right Ribbon Tail -->
+          <path d="M108,68 L148,126 L130,122 L122,134 L100,74 Z" fill="url(#silkTail)" />
+
+          <!-- Left Bow Loop -->
+          <path d="M95,62 C62,22 18,32 22,62 C25,88 66,82 95,68 Z" fill="url(#silkLoopLeft)" />
+          <path d="M92,63 C66,42 36,48 38,62 C40,73 68,70 92,66 Z" fill="#9E7B4C" opacity="0.35" />
+
+          <!-- Right Bow Loop -->
+          <path d="M105,62 C138,22 182,32 178,62 C175,88 134,82 105,68 Z" fill="url(#silkLoopRight)" />
+          <path d="M108,63 C134,42 164,48 162,62 C160,73 132,70 108,66 Z" fill="#9E7B4C" opacity="0.35" />
+
+          <!-- Center Silk Knot -->
+          <rect x="87" y="51" width="26" height="26" rx="7" fill="url(#silkKnot)" />
+        </svg>
+      </div>
+
+      <div class="gesture-hint">
+        <div class="slider-track">
+          <div class="slider-dot"></div>
+        </div>
+        <div class="hint-text">Slide or tap ribbon to untie</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const inviteCard = document.getElementById('inviteCard');
+    const ribbonBow = document.getElementById('ribbonBow');
+    const musicToggle = document.getElementById('musicToggle');
+
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+    let isOpened = false;
+
+    /* ================= SELF-CONTAINED INSTRUMENTAL CHIME MELODY (WEB AUDIO API) ================= */
+    let audioCtx = null;
+    let isPlayingMusic = false;
+    let melodyTimer = null;
+
+    // Gentle romantic pentatonic harp/bell notes (in Hz)
+    const melodyNotes = [
+      261.63, 329.63, 392.00, 493.88, 523.25, 493.88, 392.00, 329.63,
+      293.66, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 349.23
+    ];
+    let noteIndex = 0;
+
+    function playSoftNote(freq) {
+      if (!audioCtx || !isPlayingMusic) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.06, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.8);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+
+      osc.start(now);
+      osc.stop(now + 1.9);
+    }
+
+    function startMusic() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (!audioCtx) return;
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      if (isPlayingMusic) return;
+
+      isPlayingMusic = true;
+      musicToggle.classList.add('playing');
+
+      playSoftNote(melodyNotes[noteIndex]);
+      noteIndex = (noteIndex + 1) % melodyNotes.length;
+
+      melodyTimer = setInterval(() => {
+        if (isPlayingMusic) {
+          playSoftNote(melodyNotes[noteIndex]);
+          noteIndex = (noteIndex + 1) % melodyNotes.length;
+        }
+      }, 650);
+    }
+
+    function stopMusic() {
+      isPlayingMusic = false;
+      musicToggle.classList.remove('playing');
+      if (melodyTimer) {
+        clearInterval(melodyTimer);
+        melodyTimer = null;
+      }
+    }
+
+    musicToggle.addEventListener('click', () => {
+      if (isPlayingMusic) {
+        stopMusic();
+      } else {
+        startMusic();
+      }
+    });
+
+    /* ================= LIVE COUNTDOWN TO FEB 25, 2027 03:30 AM IST ================= */
+    const weddingDate = new Date('2027-02-25T03:30:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const diff = weddingDate - now;
+
+      if (diff <= 0) {
+        document.getElementById('cdDays').textContent = '00';
+        document.getElementById('cdHours').textContent = '00';
+        document.getElementById('cdMins').textContent = '00';
+        document.getElementById('cdSecs').textContent = '00';
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cdDays').textContent = String(days).padStart(2, '0');
+      document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cdMins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cdSecs').textContent = String(secs).padStart(2, '0');
+    }
+
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ================= RIBBON OPEN INTERACTION ================= */
+    function openInvitation() {
+      if (isOpened) return;
+      isOpened = true;
+      inviteCard.classList.add('opened');
+      startMusic();
+    }
+
+    // Click / Tap / Keyboard to open
+    ribbonBow.addEventListener('click', () => {
+      if (Math.abs(currentX) < 10) {
+        openInvitation();
+      }
+    });
+
+    ribbonBow.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+
+    // Touch & Mouse Drag to Slide
+    function startDrag(clientX) {
+      if (isOpened) return;
+      isDragging = true;
+      startX = clientX;
+      ribbonBow.style.transition = 'none';
+    }
+
+    function onDrag(clientX) {
+      if (!isDragging || isOpened) return;
+      currentX = clientX - startX;
+      const scaleVal = 1 - Math.min(Math.abs(currentX) / 400, 0.2);
+      ribbonBow.style.transform = `translateX(${currentX}px) scale(${scaleVal})`;
+
+      // Untie threshold (55px drag in either direction)
+      if (Math.abs(currentX) > 55) {
+        isDragging = false;
+        openInvitation();
+      }
+    }
+
+    function endDrag() {
+      if (!isDragging || isOpened) return;
+      isDragging = false;
+      ribbonBow.style.transition = 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+      ribbonBow.style.transform = 'translateX(0px)';
+      currentX = 0;
+    }
+
+    // Mouse Events
+    ribbonBow.addEventListener('mousedown', (e) => startDrag(e.clientX));
+    window.addEventListener('mousemove', (e) => onDrag(e.clientX));
+    window.addEventListener('mouseup', endDrag);
+
+    // Touch Events (Mobile)
+    ribbonBow.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        startDrag(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches && e.touches.length > 0) {
+        onDrag(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    window.addEventListener('touchend', endDrag);
+  </script>
+</body>
+</html>
